@@ -243,9 +243,9 @@ class GKMatch: RefCounted, @unchecked Sendable {
     // TODO: these Godot errors could be better, or perhaps we should return a string?   But I do not like
     // the idea of returning an empty string to say "ok"
     @Callable
-    func send(data: PackedByteArray, toPlayers: VariantArray, dataMode: SendDataMode) -> GodotError {
+    func send(data: PackedByteArray, toPlayers: VariantArray, dataMode: SendDataMode) -> Int { // GodotError as an int: SwiftGodot 0.99 can't tell which conversion to use for it
         guard let sdata = data.asData() else {
-            return .failed
+            return Int(GodotError.failed.rawValue)
         }
         var to: [GameKit.GKPlayer] = []
         for po in toPlayers {
@@ -256,27 +256,29 @@ class GKMatch: RefCounted, @unchecked Sendable {
         }
         do {
             try gkmatch.send(sdata, to: to, dataMode: dataMode.toGameKit())
-            return .ok
+            return Int(GodotError.ok.rawValue)
         } catch {
-            return .failed
+            return Int(GodotError.failed.rawValue)
         }
     }
 
     @Callable
-    func send_data_to_all_players(data: PackedByteArray, dataMode: SendDataMode) -> GodotError {
+    func send_data_to_all_players(data: PackedByteArray, dataMode: SendDataMode) -> Int { // GodotError as an int: SwiftGodot 0.99 can't tell which conversion to use for it
         guard let sdata = data.asData() else {
-            return .failed
+            return Int(GodotError.failed.rawValue)
         }
         do {
             try gkmatch.sendData(toAllPlayers: sdata, with: dataMode.toGameKit())
-            return .ok
+            return Int(GodotError.ok.rawValue)
         } catch {
-            return .failed
+            return Int(GodotError.failed.rawValue)
         }
     }
 
+    /// Named `disconnect_match`: Godot 4.8 refuses an extension method that shadows
+    /// Object.disconnect, so `disconnect` never registered there.
     @Callable
-    func disconnect() {
+    func disconnect_match() {
         gkmatch.disconnect()
     }
 

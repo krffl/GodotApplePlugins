@@ -121,7 +121,7 @@ public class AVAudioSession: RefCounted, @unchecked Sendable {
     }
 
     @Callable
-    public func set_category(category: SessionCategory, mode: SessionMode, policy: RouteSharingPolicy, options: Int = 0) -> GodotError {
+    public func set_category(category: SessionCategory, mode: SessionMode, policy: RouteSharingPolicy, options: Int = 0) -> Int { // GodotError as an int: SwiftGodot 0.99 can't tell which conversion to use for it
        do {
            try AVFoundation.AVAudioSession.sharedInstance().setCategory(
                category.toAVAudioSessionCategory(),
@@ -129,9 +129,9 @@ public class AVAudioSession: RefCounted, @unchecked Sendable {
                policy: policy.toAVAudioSessionRouteSharingPolicy(),
                options: AVFoundation.AVAudioSession.CategoryOptions(rawValue: UInt(options))
            )
-           return .ok
+           return Int(GodotError.ok.rawValue)
        } catch {
-           return .failed
+           return Int(GodotError.failed.rawValue)
        }
     }
 }
@@ -148,8 +148,8 @@ public class AVAudioSession: RefCounted, @unchecked Sendable {
     }
 
     @Callable
-    public func set_category(category: SessionCategory, mode: SessionMode, policy: RouteSharingPolicy, options: Int = 0) -> GodotError {
-        return .ok
+    public func set_category(category: SessionCategory, mode: SessionMode, policy: RouteSharingPolicy, options: Int = 0) -> Int { // GodotError as an int: SwiftGodot 0.99 can't tell which conversion to use for it
+        return Int(GodotError.ok.rawValue)
     }
 }
 #endif

@@ -204,7 +204,7 @@ let package = Package(
         ),
     ],
     dependencies: [
-        .package(url: "https://github.com/migueldeicaza/SwiftGodotBinary", revision: "bf7cd9cb51b30039199c47811c486976923af93e")
+        .package(url: "https://github.com/migueldeicaza/SwiftGodotBinary", revision: "51aa08db7b7adb8ef36722f1d7da4108fb5cdc13")
         // For local development:
         //.package(path: "../SwiftGodot")
     ],

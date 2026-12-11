@@ -1,12 +1,12 @@
 {
-  "originHash" : "7f6d42739126e9cb681575bc4ccf0b60d410062158e7628fdfbe4e429f9c40c7",
+  "originHash" : "1d33051ac562c52ece5ca444a8bdba68b0ddde8f614b05afdc58698fc74ad80c",
   "pins" : [
     {
       "identity" : "swiftgodotbinary",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/migueldeicaza/SwiftGodotBinary",
       "state" : {
-        "revision" : "bf7cd9cb51b30039199c47811c486976923af93e"
+        "revision" : "51aa08db7b7adb8ef36722f1d7da4108fb5cdc13"
       }
     }
   ],

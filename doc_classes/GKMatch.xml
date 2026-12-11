@@ -65,7 +65,7 @@
 				Asks GameKit to choose the best host candidate for this peer-to-peer match. The callback receives [code](GKPlayer player, Variant error)[/code], where both values can be [code]null[/code] if no candidate is available.
 			</description>
 		</method>
-		<method name="disconnect">
+		<method name="disconnect_match">
 			<return type="void" />
 			<description>
 				Calls [code skip-lint]GKMatch.disconnect()[/code] to leave the match immediately.
